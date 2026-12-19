@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Lidl receipts export",
+  "name": "Lidl receipts download",
   "short_name": "Lidl receipts",
-  "version": "1.1.0",
-  "description": "Download Lidl Plus receipts as PDF, JSON, and CSV across Lidl stores. Unofficial, not affiliated with Lidl.",
+  "version": "1.1.1",
+  "description": "Download Lidl Plus receipts as JSON and CSV across Lidl stores. Unofficial, not affiliated with Lidl.",
   "author": "Florian Schneider",
   "icons": {
     "16": "icon16.png",
@@ -20,7 +20,7 @@
       "96": "icon96.png",
       "128": "icon128.png"
     },
-    "default_title": "Lidl receipts export"
+    "default_title": "Lidl receipts download"
   },
   "permissions": [
     "downloads",

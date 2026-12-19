@@ -190,7 +190,11 @@ const num = s => {
   return out;
 };
 const fmtDec = n => num(n).toFixed(2).replace('.', ',');
-const csvq = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+const csvq = v => {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+};
 
 function getDefaultDates() {
   const now = new Date();
@@ -371,7 +375,7 @@ function ui() {
   }
   const b = document.createElement('div');
   b.id = 'lx';
-  b.innerHTML = `<h2><img class="mark" id="lx-mark" alt=""><span class="ttl">Lidl receipts export<small>Summary CSV & JSON export</small></span><button class="x" id="lx-close" title="Minimize">–</button></h2><div class="b">
+  b.innerHTML = `<h2><img class="mark" id="lx-mark" alt=""><span class="ttl">Lidl receipts download<small>Summary CSV & JSON export</small></span><button class="x" id="lx-close" title="Minimize">–</button></h2><div class="b">
     <div class="date-wrap">
       <div class="row">
         <div><input id="lx-from" aria-label="From date" placeholder="empty = all"></div>
@@ -396,7 +400,7 @@ function ui() {
   document.body.appendChild(b);
   const fab = document.createElement('button');
   fab.id = 'lx-fab';
-  fab.title = 'Lidl receipts export – Export receipts';
+  fab.title = 'Lidl receipts download – Export receipts';
   fab.innerHTML = '<img alt=""><span></span>';
   fab.querySelector('img').src = chrome.runtime.getURL('icon.svg');
   document.body.appendChild(fab);
@@ -460,7 +464,7 @@ function preset(p) {
 }
 
 function log(s, err) {
-  console.log('[Lidl receipts export]', s);
+  console.log('[Lidl receipts download]', s);
   const d = document.createElement('div');
   if (err) d.className = 'err';
   d.textContent = new Date().toTimeString().slice(0, 8) + ' ' + s;
