@@ -1,0 +1,187 @@
+{
+  "manifest_version": 3,
+  "name": "Lidl receipts export",
+  "short_name": "Lidl receipts",
+  "version": "1.1.0",
+  "description": "Download Lidl Plus receipts as PDF, JSON, and CSV across Lidl stores. Unofficial, not affiliated with Lidl.",
+  "author": "Florian Schneider",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "96": "icon96.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "96": "icon96.png",
+      "128": "icon128.png"
+    },
+    "default_title": "Lidl receipts export"
+  },
+  "permissions": [
+    "downloads",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://www.lidl.lt/*",
+    "https://www.lidl.pl/*",
+    "https://www.lidl.de/*",
+    "https://www.lidl.fr/*",
+    "https://www.lidl.es/*",
+    "https://www.lidl.it/*",
+    "https://www.lidl.nl/*",
+    "https://www.lidl.be/*",
+    "https://www.lidl.at/*",
+    "https://www.lidl.cz/*",
+    "https://www.lidl.sk/*",
+    "https://www.lidl.hu/*",
+    "https://www.lidl.ro/*",
+    "https://www.lidl.bg/*",
+    "https://www.lidl.hr/*",
+    "https://www.lidl.si/*",
+    "https://www.lidl.pt/*",
+    "https://www.lidl.dk/*",
+    "https://www.lidl.se/*",
+    "https://www.lidl.fi/*",
+    "https://www.lidl.ie/*",
+    "https://www.lidl.co.uk/*",
+    "https://www.lidl.ch/*",
+    "https://www.lidl.gr/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.lidl.lt/*",
+        "https://www.lidl.pl/*",
+        "https://www.lidl.de/*",
+        "https://www.lidl.fr/*",
+        "https://www.lidl.es/*",
+        "https://www.lidl.it/*",
+        "https://www.lidl.nl/*",
+        "https://www.lidl.be/*",
+        "https://www.lidl.at/*",
+        "https://www.lidl.cz/*",
+        "https://www.lidl.sk/*",
+        "https://www.lidl.hu/*",
+        "https://www.lidl.ro/*",
+        "https://www.lidl.bg/*",
+        "https://www.lidl.hr/*",
+        "https://www.lidl.si/*",
+        "https://www.lidl.pt/*",
+        "https://www.lidl.dk/*",
+        "https://www.lidl.se/*",
+        "https://www.lidl.fi/*",
+        "https://www.lidl.ie/*",
+        "https://www.lidl.co.uk/*",
+        "https://www.lidl.ch/*",
+        "https://www.lidl.gr/*"
+      ],
+      "exclude_matches": [
+        "https://www.lidl.lt/mre/purchase-detail*",
+        "https://www.lidl.pl/mre/purchase-detail*",
+        "https://www.lidl.de/mre/purchase-detail*",
+        "https://www.lidl.fr/mre/purchase-detail*",
+        "https://www.lidl.es/mre/purchase-detail*",
+        "https://www.lidl.it/mre/purchase-detail*",
+        "https://www.lidl.nl/mre/purchase-detail*",
+        "https://www.lidl.be/mre/purchase-detail*",
+        "https://www.lidl.at/mre/purchase-detail*",
+        "https://www.lidl.cz/mre/purchase-detail*",
+        "https://www.lidl.sk/mre/purchase-detail*",
+        "https://www.lidl.hu/mre/purchase-detail*",
+        "https://www.lidl.ro/mre/purchase-detail*",
+        "https://www.lidl.bg/mre/purchase-detail*",
+        "https://www.lidl.hr/mre/purchase-detail*",
+        "https://www.lidl.si/mre/purchase-detail*",
+        "https://www.lidl.pt/mre/purchase-detail*",
+        "https://www.lidl.dk/mre/purchase-detail*",
+        "https://www.lidl.se/mre/purchase-detail*",
+        "https://www.lidl.fi/mre/purchase-detail*",
+        "https://www.lidl.ie/mre/purchase-detail*",
+        "https://www.lidl.co.uk/mre/purchase-detail*",
+        "https://www.lidl.ch/mre/purchase-detail*",
+        "https://www.lidl.gr/mre/purchase-detail*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.lidl.lt/mre/purchase-detail*",
+        "https://www.lidl.pl/mre/purchase-detail*",
+        "https://www.lidl.de/mre/purchase-detail*",
+        "https://www.lidl.fr/mre/purchase-detail*",
+        "https://www.lidl.es/mre/purchase-detail*",
+        "https://www.lidl.it/mre/purchase-detail*",
+        "https://www.lidl.nl/mre/purchase-detail*",
+        "https://www.lidl.be/mre/purchase-detail*",
+        "https://www.lidl.at/mre/purchase-detail*",
+        "https://www.lidl.cz/mre/purchase-detail*",
+        "https://www.lidl.sk/mre/purchase-detail*",
+        "https://www.lidl.hu/mre/purchase-detail*",
+        "https://www.lidl.ro/mre/purchase-detail*",
+        "https://www.lidl.bg/mre/purchase-detail*",
+        "https://www.lidl.hr/mre/purchase-detail*",
+        "https://www.lidl.si/mre/purchase-detail*",
+        "https://www.lidl.pt/mre/purchase-detail*",
+        "https://www.lidl.dk/mre/purchase-detail*",
+        "https://www.lidl.se/mre/purchase-detail*",
+        "https://www.lidl.fi/mre/purchase-detail*",
+        "https://www.lidl.ie/mre/purchase-detail*",
+        "https://www.lidl.co.uk/mre/purchase-detail*",
+        "https://www.lidl.ch/mre/purchase-detail*",
+        "https://www.lidl.gr/mre/purchase-detail*"
+      ],
+      "js": [
+        "jspdf.umd.min.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icon.svg",
+        "logo-watermark.svg"
+      ],
+      "matches": [
+        "https://www.lidl.lt/*",
+        "https://www.lidl.pl/*",
+        "https://www.lidl.de/*",
+        "https://www.lidl.fr/*",
+        "https://www.lidl.es/*",
+        "https://www.lidl.it/*",
+        "https://www.lidl.nl/*",
+        "https://www.lidl.be/*",
+        "https://www.lidl.at/*",
+        "https://www.lidl.cz/*",
+        "https://www.lidl.sk/*",
+        "https://www.lidl.hu/*",
+        "https://www.lidl.ro/*",
+        "https://www.lidl.bg/*",
+        "https://www.lidl.hr/*",
+        "https://www.lidl.si/*",
+        "https://www.lidl.pt/*",
+        "https://www.lidl.dk/*",
+        "https://www.lidl.se/*",
+        "https://www.lidl.fi/*",
+        "https://www.lidl.ie/*",
+        "https://www.lidl.co.uk/*",
+        "https://www.lidl.ch/*",
+        "https://www.lidl.gr/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "minimum_chrome_version": "120"
+}
